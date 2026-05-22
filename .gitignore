@@ -1,0 +1,108 @@
+# ==============================================================================
+#                      GLOBAL & MONOREPO GITIGNORE
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 🐍 Python / Django Core & Virtual Environments
+# ------------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+env/
+venv/
+ENV/
+.env
+.venv
+poetry.lock
+Pipfile.lock
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.coverage
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+*.log
+
+# ------------------------------------------------------------------------------
+# 📊 Machine Learning Artifacts & Data (CRITICAL - DO NOT PUSH SEED/MODELS)
+# ------------------------------------------------------------------------------
+# Ignore all localized datasets, pickles, and neural network weights
+*.pkl
+*.pth
+*.pt
+*.onnx
+*.h5
+*.joblib
+*.pb
+
+# EPL API Data & Model directories (specific paths)
+backend/backend_project/epl_api/data/
+backend/backend_project/epl_api/models/
+backend/backend_project/epl_api/data_draw_aware/
+backend/backend_project/epl_api/ml_models/
+backend/backend_project/epl_api/ml_models_draw_aware/
+backend/backend_project/epl_api/training_reports/
+backend/backend_project/epl_api/training_reports_draw_aware/
+
+# ------------------------------------------------------------------------------
+# 🗄️ Database & Environment Variables (SECURITY PRINCIPLE)
+# ------------------------------------------------------------------------------
+db.sqlite3
+db.sqlite3-journal
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+certs/
+
+# ------------------------------------------------------------------------------
+# ⚛️ Node / Frontend (Next.js / Vite)
+# ------------------------------------------------------------------------------
+node_modules/
+/football/node_modules/
+/football/.next/
+/football/out/
+/football/build/
+/football/.vercel
+/football/.env.local
+/football/.env.development.local
+/football/.env.test.local
+/football/.env.production.local
+football/npm-debug.log*
+football/yarn-debug.log*
+football/yarn-error.log*
+football/.pnpm-debug.log*
+football/*.tsbuildinfo
+football/next-env.d.ts
+
+# ------------------------------------------------------------------------------
+# 💻 Operating System & IDEs
+# ------------------------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+.project
+.pydevproject
+.settings/
+
+# Draw.io backup / lock files
+~$*

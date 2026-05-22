@@ -1,0 +1,256 @@
+<mxfile host="app.diagrams.net" modified="2026-05-01T08:30:00.000Z" agent="Mozilla/5.0" version="21.1.2" type="device">
+  <diagram id="frontend-flowchart" name="Flowchart Frontend">
+    <mxGraphModel dx="1422" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ====== MULAI ====== -->
+        <mxCell id="start" value="Mulai" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="30" width="120" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Pengguna membuka halaman -->
+        <mxCell id="buka" value="Pengguna Membuka&#xa;Halaman Utama&#xa;(app/page.tsx)" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="490" y="120" width="180" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Provider membungkus -->
+        <mxCell id="provider" value="Aplikasi Dibungkus&#xa;FootballDataProvider&#xa;(Manajemen State Global)" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="490" y="230" width="180" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Muat data awal -->
+        <mxCell id="loadawal" value="Memuat Data Liga Aktif&#xa;(Jadwal Mendatang,&#xa;Hasil Pertandingan)" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="490" y="340" width="180" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Decision: data sudah ada di cache? -->
+        <mxCell id="cache_check" value="Data Ada&#xa;di Cache?" style="rhombus;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="510" y="450" width="140" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Ya: gunakan cache -->
+        <mxCell id="use_cache" value="Gunakan Data&#xa;dari Cache" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="720" y="460" width="140" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Tidak: ambil dari API -->
+        <mxCell id="fetch_api" value="Ambil Data dari&#xa;Backend API&#xa;(localhost:8000)" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="510" y="580" width="140" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Simpan ke cache -->
+        <mxCell id="simpan_cache" value="Simpan Hasil&#xa;ke Cache Lokal" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="510" y="690" width="140" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Render halaman -->
+        <mxCell id="render" value="Tampilkan Halaman Utama" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="490" y="800" width="180" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- 3 komponen utama -->
+        <mxCell id="header" value="Komponen Header&#xa;(Logo, Kolom Pencarian Tim,&#xa;Navigasi Pilih Liga)" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="120" y="910" width="200" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="hero" value="Komponen Hero&#xa;(Tampilkan Pertandingan&#xa;Unggulan, Slideshow Gambar)" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="480" y="910" width="200" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dashboard" value="Komponen Dashboard&#xa;(Tata Letak Utama 3 Kolom)" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="840" y="910" width="200" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Decision: Pengguna ganti liga? -->
+        <mxCell id="ganti_liga" value="Pengguna&#xa;Ganti Liga?" style="rhombus;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="1040" width="130" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Ya: muat ulang -->
+        <mxCell id="muat_ulang_liga" value="Muat Ulang Data&#xa;untuk Liga Baru" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1170" width="150" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Decision: Pengguna ketik pencarian? -->
+        <mxCell id="cari_tim" value="Pengguna&#xa;Cari Tim?" style="rhombus;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="230" y="1040" width="130" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Ya: filter daftar -->
+        <mxCell id="filter_list" value="Filter Daftar&#xa;Pertandingan&#xa;Berdasarkan Nama Tim" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="225" y="1170" width="140" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- 3 kolom dashboard -->
+        <mxCell id="kolom_kiri" value="Kolom Kiri:&#xa;Daftar Pertandingan&#xa;(Tab Mendatang / Tab Hasil)" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="640" y="1040" width="180" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="kolom_tengah" value="Kolom Tengah:&#xa;Detail &amp; Prediksi&#xa;(Menunggu Pertandingan Dipilih)" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="860" y="1040" width="180" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="kolom_kanan" value="Kolom Kanan:&#xa;Klasemen Liga&#xa;(Tabel Peringkat)" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="1040" width="180" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Decision: pilih pertandingan -->
+        <mxCell id="pilih_match" value="Pengguna Klik&#xa;Pertandingan?" style="rhombus;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="665" y="1170" width="130" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Ya: muat detail -->
+        <mxCell id="muat_detail" value="Panggil API:&#xa;getMatchDetails()&#xa;getPrediction()" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="860" y="1180" width="180" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Tampilkan detail -->
+        <mxCell id="tampil_detail" value="Tampilkan di Kolom Tengah:&#xa;- Probabilitas Menang&#xa;- Skor xG yang Diprediksi&#xa;- Peringkat ELO&#xa;- Skor Paling Mungkin&#xa;- Statistik Pertandingan (jika hasil)" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="835" y="1290" width="230" height="110" as="geometry" />
+        </mxCell>
+
+        <!-- Selesai -->
+        <mxCell id="selesai" value="Selesai" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="890" y="1440" width="120" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- ====== PANAH / EDGE ====== -->
+        <mxCell id="e1" edge="1" source="start" target="buka" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" source="buka" target="provider" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" source="provider" target="loadawal" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" source="loadawal" target="cache_check" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- cache Ya -->
+        <mxCell id="e5" value="Ya" edge="1" source="cache_check" target="use_cache" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- cache Tidak -->
+        <mxCell id="e6" value="Tidak" edge="1" source="cache_check" target="fetch_api" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- fetch -> simpan -->
+        <mxCell id="e7" edge="1" source="fetch_api" target="simpan_cache" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- use_cache -> render -->
+        <mxCell id="e8" edge="1" source="use_cache" target="render" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="790" y="800" />
+              <mxPoint x="670" y="825" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- simpan -> render -->
+        <mxCell id="e9" edge="1" source="simpan_cache" target="render" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- render -> header -->
+        <mxCell id="e10" edge="1" source="render" target="header" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- render -> hero -->
+        <mxCell id="e11" edge="1" source="render" target="hero" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- render -> dashboard -->
+        <mxCell id="e12" edge="1" source="render" target="dashboard" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- header -> ganti liga -->
+        <mxCell id="e13" edge="1" source="header" target="ganti_liga" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- header -> cari tim -->
+        <mxCell id="e14" edge="1" source="header" target="cari_tim" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ganti liga -> ya -->
+        <mxCell id="e15" value="Ya" edge="1" source="ganti_liga" target="muat_ulang_liga" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- muat ulang -> kembali ke loadawal -->
+        <mxCell id="e16" edge="1" source="muat_ulang_liga" target="loadawal" parent="1" style="edgeStyle=orthogonalEdgeStyle;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-40" y="1200" />
+              <mxPoint x="-40" y="375" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- cari tim -> ya -->
+        <mxCell id="e17" value="Ya" edge="1" source="cari_tim" target="filter_list" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- dashboard -> kolom kiri -->
+        <mxCell id="e18" edge="1" source="dashboard" target="kolom_kiri" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- dashboard -> kolom tengah -->
+        <mxCell id="e19" edge="1" source="dashboard" target="kolom_tengah" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- dashboard -> kolom kanan -->
+        <mxCell id="e20" edge="1" source="dashboard" target="kolom_kanan" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- kolom kiri -> pilih match? -->
+        <mxCell id="e21" edge="1" source="kolom_kiri" target="pilih_match" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- pilih match ya -> muat detail -->
+        <mxCell id="e22" value="Ya" edge="1" source="pilih_match" target="muat_detail" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- muat detail -> tampilkan -->
+        <mxCell id="e23" edge="1" source="muat_detail" target="tampil_detail" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- tampilkan -> selesai -->
+        <mxCell id="e24" edge="1" source="tampil_detail" target="selesai" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- filter list -> kolom kiri (update tampilan) -->
+        <mxCell id="e25" value="Perbarui daftar" edge="1" source="filter_list" target="kolom_kiri" parent="1" style="edgeStyle=orthogonalEdgeStyle;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="1205" />
+              <mxPoint x="450" y="1075" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
