@@ -10,6 +10,9 @@ app_name = "epl_api"
 urlpatterns = [
     # ── Root / discovery ────────────────────────────────────────
     path("", views.api_root, name="api_root"),
+    
+    # ── Proxy ───────────────────────────────────────────────────
+    path("logo-proxy/", views.logo_proxy, name="logo_proxy"),
 
     # ── Fixtures ────────────────────────────────────────────────
     # GET /api/v1/EPL/fixtures/upcoming/        

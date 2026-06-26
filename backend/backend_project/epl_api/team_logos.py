@@ -1,6 +1,6 @@
 
 
-_SOFA_BASE = "https://api.sofascore.com/api/v1/team/{id}/image"
+_SOFA_BASE = "https://img.sofascore.com/api/v1/team/{id}/image"
 
 def _sofa(team_id: int) -> str:
     return _SOFA_BASE.format(id=team_id)

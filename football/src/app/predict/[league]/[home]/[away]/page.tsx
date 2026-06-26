@@ -41,7 +41,6 @@ const leagueNameMap: Record<string, string> = {
   'La Liga': 'La_Liga',
   'Bundesliga': 'Bundesliga',
   'League 1': 'Ligue_1',
-  // Handle URL encoded variations
   'Serie%20A': 'Serie_A',
   'La%20Liga': 'La_Liga',
   'League%201': 'Ligue_1',
@@ -94,7 +93,6 @@ const fadeInUpVariants = {
     y: 0,
     transition: {
       duration: 0.5,
-      ease: [0.25, 0.1, 0.25, 1],
     },
   },
 };
@@ -133,7 +131,6 @@ const progressBarVariants = {
     transition: {
       duration: 1,
       delay: 0.3,
-      ease: [0.4, 0, 0.2, 1],
     },
   }),
 };
@@ -153,8 +150,6 @@ export default function PredictionPage() {
   const rawLeague = params.league as string;
   const homeTeam = decodeURIComponent(params.home as string);
   const awayTeam = decodeURIComponent(params.away as string);
-  
-  // Convert league name to API format (replace space with underscore)
   const league = leagueNameMap[rawLeague] || rawLeague.replace(/ /g, '_');
 
   useEffect(() => {
@@ -172,8 +167,7 @@ export default function PredictionPage() {
         
         const data = await response.json();
         setPrediction(data);
-        
-        // Animate counters
+ 
         if (data.data) {
           const probs = data.data.probabilities;
           const duration = 1000;

@@ -5,13 +5,13 @@ const API_BASE_URL = 'http://localhost:8000/api/v1';
 // CONSTANTS
 // ============================================
 const CACHE_KEYS = {
-  FIXTURES: 'fixtures_cache_',
-  LIVE_FIXTURES: 'live_fixtures_cache_',
-  UPCOMING_FIXTURES: 'upcoming_fixtures_cache_',
-  STANDINGS: 'standings_cache_',
-  TEAM_STATS: 'team_stats_cache_',
-  PLAYERS: 'players_cache_',
-  CACHE_META: 'cache_meta_'
+  FIXTURES: 'fixtures_cache_v4_',
+  LIVE_FIXTURES: 'live_fixtures_cache_v4_',
+  UPCOMING_FIXTURES: 'upcoming_fixtures_cache_v4_',
+  STANDINGS: 'standings_cache_v4_',
+  TEAM_STATS: 'team_stats_cache_v4_',
+  PLAYERS: 'players_cache_v4_',
+  CACHE_META: 'cache_meta_v4_'
 };
 
 const CACHE_CONFIG = {
@@ -159,7 +159,7 @@ function getCache(key, maxAge = CACHE_CONFIG.EXPIRY) {
 }
 
 // Optimasi fetchAPI - timeout lebih pendek
-async function fetchAPI(endpoint, timeout = 5000) {
+async function fetchAPI(endpoint, timeout = 15000) {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), timeout);
   
@@ -167,11 +167,21 @@ async function fetchAPI(endpoint, timeout = 5000) {
     const response = await fetch(`${API_BASE_URL}${endpoint}`, {
       headers: { 'Content-Type': 'application/json' },
       signal: controller.signal,
+      cache: 'no-store', // Prevent browser HTTP caching
     });
     
     clearTimeout(timeoutId);
     const data = await response.json();
-    return data.success ? data : { data: [] };
+    
+    if (Array.isArray(data)) {
+      return { data: data };
+    }
+    
+    if (data && data.data) {
+      return data;
+    }
+    
+    return { data: [] };
   } catch (error) {
     clearTimeout(timeoutId);
     console.error(`Fetch error for ${endpoint}:`, error);
@@ -401,3 +411,23 @@ export async function getHeadToHead(leagueName, teamA, teamB, limit = 10) {
     return null;
   }
 }
+
+export async function getMatchPrediction(leagueName, teamHome, teamAway) {
+  const league = LEAGUES_CONFIG[leagueName];
+  if (!league) return null;
+
+  // We could cache this, but prediction might be better fresh, or cached briefly
+  const cacheKey = `${CACHE_KEYS.FIXTURES}predict_${league.name}_${teamHome}_${teamAway}`;
+  const cached = getCache(cacheKey, CACHE_CONFIG.EXPIRY);
+  if (cached) return cached;
+
+  try {
+    const response = await fetchAPI(`/${league.name}/predict/?home=${encodeURIComponent(teamHome)}&away=${encodeURIComponent(teamAway)}`);
+    const predictionData = response.data;
+    
+    if (predictionData) setCache(cacheKey, predictionData);
+    return predictionData;
+  } catch {
+    return null;
+  }
+}

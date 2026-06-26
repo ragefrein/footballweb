@@ -1,7 +1,8 @@
-
-
 import logging
+import requests
 from django.conf import settings
+from django.http import HttpResponse
+from django.views.decorators.http import require_GET
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework import status
@@ -21,6 +22,25 @@ def ok(data, **meta):
     payload = {"success": True, "data": data}
     payload.update(meta)
     return Response(payload)
+
+@api_view(['GET'])
+def logo_proxy(request):
+    url = request.GET.get('url')
+    if not url:
+        return HttpResponse(status=400)
+    
+    headers = {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
+        'Referer': 'https://www.sofascore.com/',
+        'Origin': 'https://www.sofascore.com'
+    }
+    try:
+        r = requests.get(url, headers=headers, stream=True, timeout=10)
+        content_type = r.headers.get('Content-Type', 'image/png')
+        return HttpResponse(r.content, content_type=content_type)
+    except Exception as e:
+        logger.error(f"Error proxying logo: {e}")
+        return HttpResponse(status=500)
 
 
 def err(msg: str, code=status.HTTP_400_BAD_REQUEST):

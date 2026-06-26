@@ -1,0 +1,404 @@
+{
+  "info": {
+    "name": "FootballWeb API (Local)",
+    "description": "Koleksi API untuk aplikasi FootballWeb",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Root Discovery",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            ""
+          ]
+        },
+        "description": "Melihat discovery dan status versi API."
+      },
+      "response": []
+    },
+    {
+      "name": "Fixtures",
+      "item": [
+        {
+          "name": "Upcoming Fixtures",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/:league/fixtures/upcoming/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                ":league",
+                "fixtures",
+                "upcoming",
+                ""
+              ],
+              "variable": [
+                {
+                  "key": "league",
+                  "value": "EPL"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Live Matches",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/:league/fixtures/live/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                ":league",
+                "fixtures",
+                "live",
+                ""
+              ],
+              "variable": [
+                {
+                  "key": "league",
+                  "value": "EPL"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Recent Results",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/:league/fixtures/results/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                ":league",
+                "fixtures",
+                "results",
+                ""
+              ],
+              "variable": [
+                {
+                  "key": "league",
+                  "value": "EPL"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Matches & Shots",
+      "item": [
+        {
+          "name": "Match Detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/matches/:match_id/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "matches",
+                ":match_id",
+                ""
+              ],
+              "variable": [
+                {
+                  "key": "match_id",
+                  "value": "12345"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Match Shots",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/matches/:match_id/shots/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "matches",
+                ":match_id",
+                "shots",
+                ""
+              ],
+              "variable": [
+                {
+                  "key": "match_id",
+                  "value": "12345"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Standings & Teams",
+      "item": [
+        {
+          "name": "Standings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/:league/standings/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                ":league",
+                "standings",
+                ""
+              ],
+              "variable": [
+                {
+                  "key": "league",
+                  "value": "EPL"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Team Stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/:league/teams/:team/stats/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                ":league",
+                "teams",
+                ":team",
+                "stats",
+                ""
+              ],
+              "variable": [
+                {
+                  "key": "league",
+                  "value": "EPL"
+                },
+                {
+                  "key": "team",
+                  "value": "Arsenal"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Team Players",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/:league/teams/:team/players/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                ":league",
+                "teams",
+                ":team",
+                "players",
+                ""
+              ],
+              "variable": [
+                {
+                  "key": "league",
+                  "value": "EPL"
+                },
+                {
+                  "key": "team",
+                  "value": "Arsenal"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Players",
+      "item": [
+        {
+          "name": "All Players",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/:league/players/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                ":league",
+                "players",
+                ""
+              ],
+              "variable": [
+                {
+                  "key": "league",
+                  "value": "EPL"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Player Detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/players/:player_id/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "players",
+                ":player_id",
+                ""
+              ],
+              "variable": [
+                {
+                  "key": "player_id",
+                  "value": "123"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analytics & Engine",
+      "item": [
+        {
+          "name": "Head to Head",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/:league/h2h/?team_a=Arsenal&team_b=Chelsea",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                ":league",
+                "h2h",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "team_a",
+                  "value": "Arsenal"
+                },
+                {
+                  "key": "team_b",
+                  "value": "Chelsea"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "league",
+                  "value": "EPL"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "AI Match Prediction",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/:league/predict/?home=Manchester City&away=Arsenal",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                ":league",
+                "predict",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "home",
+                  "value": "Manchester City"
+                },
+                {
+                  "key": "away",
+                  "value": "Arsenal"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "league",
+                  "value": "EPL"
+                }
+              ]
+            },
+            "description": "Menguji Machine Learning & Poisson Blended Engine dengan parameter tim Home dan Away"
+          }
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000/api/v1",
+      "type": "string"
+    }
+  ]
+}

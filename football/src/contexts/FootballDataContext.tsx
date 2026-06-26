@@ -5,7 +5,7 @@ import React, { createContext, useContext, useState, useCallback, useRef, useEff
 import { 
   getLiveFixtures, 
   getUpcomingFixtures,
-  getRecentResults,
+  getRecentResults as fetchRecentResults,
   LEAGUES_CONFIG 
 } from '@/services/footballApi';
 
@@ -97,7 +97,7 @@ export function FootballDataProvider({ children }: { children: React.ReactNode }
       const [upcomingMatches, liveMatches, recentResults] = await Promise.all([
         getUpcomingFixtures(leagueName, 5),
         getLiveFixtures(leagueName),
-        getRecentResults(leagueName, 5)
+        fetchRecentResults(leagueName, 1000, true) // Fetches up to 1000 results with forceRefresh = true
       ]);
       
       updateState(setUpcomingMatchesData, leagueName, upcomingMatches);
@@ -186,10 +186,10 @@ export function FootballDataProvider({ children }: { children: React.ReactNode }
     }
   }, [activeLeague, loadLeagueUpcoming]);
 
-  // Load standings untuk active league setelah data utama selesai
+  // Load standings untuk active league
   useEffect(() => {
-    if (activeLeague && upcomingLoadedRef.current[activeLeague] && !standingsLoadedRef.current[activeLeague]) {
-      // Load standings immediately after upcoming data is ready
+    if (activeLeague && !standingsLoadedRef.current[activeLeague]) {
+      // Load standings
       loadLeagueStandings(activeLeague);
     }
   }, [activeLeague, loadLeagueStandings]);

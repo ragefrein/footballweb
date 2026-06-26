@@ -228,7 +228,7 @@ const pulseRingVariants = {
   },
 };
 
-export default function HeroSection({ activeLeague = 'Serie A' }: HeroSectionProps) {
+export default function HeroSection({ activeLeague = 'EPL' }: HeroSectionProps) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const { getFeaturedMatch, loading } = useFootballData();
 
@@ -489,9 +489,9 @@ export default function HeroSection({ activeLeague = 'Serie A' }: HeroSectionPro
               </div>
               
               <div
-                className="bg-black/30 backdrop-blur-sm hover:bg-black/50 text-white px-6 py-3 rounded-lg font-medium transition-all"
+                className="bg-black/30 backdrop-blur-sm hover:bg-black/50 text-white px-6 py-3 rounded-lg font-medium transition-all cursor-pointer"
               >
-                Add to Watchlist
+                Favorite
               </div>
               
               <motion.button

@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import LeagueNav from '@/components/ui/LeagueNav';
 import Link from 'next/link';
+import { Search } from 'lucide-react';
 
 interface HeaderProps {
   activeLeague: string;
@@ -101,6 +102,16 @@ export default function Header({ activeLeague, onLeagueChange }: HeaderProps) {
               Nanti Baru Dinamain
             </Link>
           </motion.div>
+
+          <div className="hidden md:flex flex-1 max-w-md mx-8 relative">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
+            <input 
+              type="text" 
+              placeholder="Search team..." 
+              className="w-full bg-[#1A1A1D]/80 border border-white/5 rounded-full py-2 pl-10 pr-4 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-white/20 transition-colors"
+            />
+          </div>
+
           <motion.div variants={navVariants}>
             <LeagueNav 
               activeLeague={activeLeague} 
